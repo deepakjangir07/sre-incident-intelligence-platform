@@ -1,0 +1,1148 @@
+[
+ {
+  "group": "1. contract and security",
+  "check": "GET /health",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "1. contract and security",
+  "check": "GET /ready",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "1. contract and security",
+  "check": "ready reports database and migrations ok",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "1. contract and security",
+  "check": "GET /internal/stats",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "1. contract and security",
+  "check": "request id echoed and response time header present",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "1. contract and security",
+  "check": "write without key -> 401",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "1. contract and security",
+  "check": "write with wrong key -> 401",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "1. contract and security",
+  "check": "ingest key can write telemetry",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "1. contract and security",
+  "check": "ingest key on admin route -> 403",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "1. contract and security",
+  "check": "channel listing is admin-only (targets may embed secrets)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "1. contract and security",
+  "check": "every write operation requires a key",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "1. contract and security",
+  "check": "unknown or malformed ids -> 4xx",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "1. contract and security",
+  "check": "GET /api/v1/events {'limit': -1} -> 4xx",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "1. contract and security",
+  "check": "GET /api/v1/events {'limit': 1000000000} -> 4xx",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "1. contract and security",
+  "check": "GET /api/v1/events {'since': 'yesterday-ish'} -> 4xx",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "1. contract and security",
+  "check": "GET /api/v1/events {'since': '-5m'} -> 4xx",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "1. contract and security",
+  "check": "GET /api/v1/incidents {'severity': 'sev9'} -> 4xx",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "1. contract and security",
+  "check": "GET /api/v1/stats/summary {'since': '400d'} -> 4xx",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "1. contract and security",
+  "check": "GET /api/v1/stats/events {'bucket_s': 0} -> 4xx",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "1. contract and security",
+  "check": "GET /api/v1/anomalies {'min_score': 500} -> 4xx",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "1. contract and security",
+  "check": "GET /api/v1/metrics/series {'service': 'x'} -> 4xx",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "1. contract and security",
+  "check": "unknown job name -> 4xx",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "1. contract and security",
+  "check": "SQL-like text is treated as data",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "1. contract and security",
+  "check": "'%' in a search is literal, not a wildcard",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "1. contract and security",
+  "check": "'_' in a search is literal, not a wildcard",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "1. contract and security",
+  "check": "batch above SW_MAX_BATCH_SIZE -> 413",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "1. contract and security",
+  "check": "body above SW_MAX_UPLOAD_BYTES -> 413",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "1. contract and security",
+  "check": "multipart upload above SW_MAX_UPLOAD_BYTES -> 413",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "1. contract and security",
+  "check": "malformed JSON body -> 422 envelope",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "1. contract and security",
+  "check": "invalid service name -> 422",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "1. contract and security",
+  "check": "non-finite metric value rejected",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "2. ingestion (JSON and CSV)",
+  "check": "JSON array: aliases + timestamps (ISO, epoch ms, epoch s) accepted",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "2. ingestion (JSON and CSV)",
+  "check": "JSON array: record without a service rejected with a reason",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "2. ingestion (JSON and CSV)",
+  "check": "PII and secrets redacted before storage",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "2. ingestion (JSON and CSV)",
+  "check": "levels normalised (ERR->error, warn->warning)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "2. ingestion (JSON and CSV)",
+  "check": "unicode preserved",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "2. ingestion (JSON and CSV)",
+  "check": "trace alias lifted to trace_id",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "2. ingestion (JSON and CSV)",
+  "check": "GET /events/{id}",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "2. ingestion (JSON and CSV)",
+  "check": "JSON wrapper object accepted",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "2. ingestion (JSON and CSV)",
+  "check": "NDJSON: good lines kept, broken line reported",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "2. ingestion (JSON and CSV)",
+  "check": "?service= supplies a default service",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "2. ingestion (JSON and CSV)",
+  "check": "empty JSON body -> 4xx",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "2. ingestion (JSON and CSV)",
+  "check": "CSV: BOM, quoted comma, quoted newline handled",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "2. ingestion (JSON and CSV)",
+  "check": "CSV: row without service rejected with line number",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "2. ingestion (JSON and CSV)",
+  "check": "CSV: custom delimiter and header aliases",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "2. ingestion (JSON and CSV)",
+  "check": "CSV: multipart file upload",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "2. ingestion (JSON and CSV)",
+  "check": "CSV: header only -> 0 accepted or 4xx, never 5xx",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "2. ingestion (JSON and CSV)",
+  "check": "CSV: no message column -> 4xx",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "2. ingestion (JSON and CSV)",
+  "check": "POST /metrics",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "2. ingestion (JSON and CSV)",
+  "check": "GET /metrics",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "2. ingestion (JSON and CSV)",
+  "check": "GET /metrics/series",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "2. ingestion (JSON and CSV)",
+  "check": "GET /events/patterns",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "2. ingestion (JSON and CSV)",
+  "check": "GET /patterns",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "2. ingestion (JSON and CSV)",
+  "check": "pattern catalog populated",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "2. ingestion (JSON and CSV)",
+  "check": "PATCH /patterns/{id} mute",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "2. ingestion (JSON and CSV)",
+  "check": "pattern state persisted",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "2. ingestion (JSON and CSV)",
+  "check": "PATCH /patterns/{id} invalid state -> 422",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "3. normal datasets (must raise nothing)",
+  "check": "ingested 33711 historical events (12,759 events/s)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "3. normal datasets (must raise nothing)",
+  "check": "PUT dependencies qa-web",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "3. normal datasets (must raise nothing)",
+  "check": "PUT dependencies qa-api",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "3. normal datasets (must raise nothing)",
+  "check": "PATCH service owner/criticality",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "3. normal datasets (must raise nothing)",
+  "check": "IsolationForest models trained for every normal service",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "3. normal datasets (must raise nothing)",
+  "check": "GET /ml/models",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "3. normal datasets (must raise nothing)",
+  "check": "model registry lists active models",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "3. normal datasets (must raise nothing)",
+  "check": "POST /ml/train?service=",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "3. normal datasets (must raise nothing)",
+  "check": "no warning/critical anomalies on healthy traffic (steady, ramp, cron-bursty, sparse)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "3. normal datasets (must raise nothing)",
+  "check": "no incidents opened on healthy traffic",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "3. normal datasets (must raise nothing)",
+  "check": "diagnosis of qa-web is normal",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "3. normal datasets (must raise nothing)",
+  "check": "diagnosis of qa-api is normal",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "3. normal datasets (must raise nothing)",
+  "check": "diagnosis of qa-db is normal",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "3. normal datasets (must raise nothing)",
+  "check": "diagnosis of qa-search is normal",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "3. normal datasets (must raise nothing)",
+  "check": "diagnosis of qa-ramp is normal",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "3. normal datasets (must raise nothing)",
+  "check": "diagnosis of qa-batch is normal",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "3. normal datasets (must raise nothing)",
+  "check": "diagnosis of qa-sparse is normal",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "3. normal datasets (must raise nothing)",
+  "check": "analyze job reports its work",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "4. abnormal datasets (each must be detected)",
+  "check": "outage: error spike / error rate on qa-db",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "4. abnormal datasets (each must be detected)",
+  "check": "outage: downstream qa-api and qa-web flagged",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "4. abnormal datasets (each must be detected)",
+  "check": "outage: cascade recognised as correlated",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "4. abnormal datasets (each must be detected)",
+  "check": "latency regression on qa-search detected",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "4. abnormal datasets (each must be detected)",
+  "check": "new exception on qa-sparse detected",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "4. abnormal datasets (each must be detected)",
+  "check": "traffic drop on qa-drop detected",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "4. abnormal datasets (each must be detected)",
+  "check": "cron bursts on qa-batch still quiet",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "4. abnormal datasets (each must be detected)",
+  "check": "every anomaly has score, reason, evidence and remediation",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "4. abnormal datasets (each must be detected)",
+  "check": "GET /anomalies/{id}",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "4. abnormal datasets (each must be detected)",
+  "check": "anomaly filter {'category': 'error_rate'}",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "4. abnormal datasets (each must be detected)",
+  "check": "anomaly filter {'min_score': 85}",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "4. abnormal datasets (each must be detected)",
+  "check": "anomaly filter {'min_severity': 'critical'}",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "4. abnormal datasets (each must be detected)",
+  "check": "anomaly filter {'order': 'score'}",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "5. incident severity classification",
+  "check": "outage across 3 services -> exactly one incident",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "5. incident severity classification",
+  "check": "outage incident is SEV1",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "5. incident severity classification",
+  "check": "root cause is qa-db (the upstream dependency)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "5. incident severity classification",
+  "check": "severity reasons explain the SEV1 (blast radius / criticality)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "5. incident severity classification",
+  "check": "incident lists all three affected services",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "5. incident severity classification",
+  "check": "qa-search incident exists and is milder than SEV1",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "5. incident severity classification",
+  "check": "qa-sparse incident exists and is milder than SEV1",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "5. incident severity classification",
+  "check": "qa-drop incident exists and is milder than SEV1",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "6. simulated webhook alerts",
+  "check": "DELETE simulator deliveries",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "6. simulated webhook alerts",
+  "check": "create channel qa-ok",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "6. simulated webhook alerts",
+  "check": "create channel qa-sev1-only",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "6. simulated webhook alerts",
+  "check": "create channel qa-flaky",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "6. simulated webhook alerts",
+  "check": "create channel qa-dead",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "6. simulated webhook alerts",
+  "check": "duplicate channel name -> 409",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "6. simulated webhook alerts",
+  "check": "webhook without target -> 422",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "6. simulated webhook alerts",
+  "check": "GET /channels",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "6. simulated webhook alerts",
+  "check": "channels listed",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "6. simulated webhook alerts",
+  "check": "POST /channels/{id}/test",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "6. simulated webhook alerts",
+  "check": "create silence for qa-search",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "6. simulated webhook alerts",
+  "check": "GET /silences",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "6. simulated webhook alerts",
+  "check": "resolve outage incident",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "6. simulated webhook alerts",
+  "check": "resolved alert delivered to qa-ok",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "6. simulated webhook alerts",
+  "check": "SEV1 outage reaches the sev1-only channel",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "6. simulated webhook alerts",
+  "check": "milder incidents never reach the sev1-only channel",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "6. simulated webhook alerts",
+  "check": "silenced service: notifications suppressed, not sent",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "6. simulated webhook alerts",
+  "check": "receiver answering 503: retried with backoff then failed",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "6. simulated webhook alerts",
+  "check": "unreachable receiver: error recorded, no crash",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "6. simulated webhook alerts",
+  "check": "webhooks carry a valid HMAC-SHA256 signature",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "6. simulated webhook alerts",
+  "check": "resolved payload names the incident and its severity",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "6. simulated webhook alerts",
+  "check": "forged signature is rejected (401) and logged as invalid",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "6. simulated webhook alerts",
+  "check": "PATCH /channels/{id} disable",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "6. simulated webhook alerts",
+  "check": "DELETE /silences/{id}",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "6. simulated webhook alerts",
+  "check": "DELETE /channels/{id}",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "7. incident workflow",
+  "check": "open incidents remain to work on",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "7. incident workflow",
+  "check": "GET /incidents/{id}/summary",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "7. incident workflow",
+  "check": "AI summary has headline, impact, cause and next steps",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "7. incident workflow",
+  "check": "GET /incidents/{id}/logs",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "7. incident workflow",
+  "check": "supporting logs returned with patterns",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "7. incident workflow",
+  "check": "supporting logs: invalid min_level -> 422",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "7. incident workflow",
+  "check": "ack",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "7. incident workflow",
+  "check": "ack twice is idempotent (safe for client retries)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "7. incident workflow",
+  "check": "note",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "7. incident workflow",
+  "check": "empty note -> 422",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "7. incident workflow",
+  "check": "resolve",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "7. incident workflow",
+  "check": "resolve twice -> 409",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "7. incident workflow",
+  "check": "ack a resolved incident -> 409",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "7. incident workflow",
+  "check": "timeline records opened, acknowledged, note, resolved",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "7. incident workflow",
+  "check": "double ack recorded once",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "7. incident workflow",
+  "check": "GET /incidents?status=open",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "7. incident workflow",
+  "check": "GET /incidents?status=acknowledged",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "7. incident workflow",
+  "check": "GET /incidents?status=resolved",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "7. incident workflow",
+  "check": "GET /incidents?severity=sev1",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "8a. monitors, rules, services, stats",
+  "check": "create HTTP monitor",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "8a. monitors, rules, services, stats",
+  "check": "create TCP monitor",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "8a. monitors, rules, services, stats",
+  "check": "monitor with bad URL -> 422",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "8a. monitors, rules, services, stats",
+  "check": "POST /monitors/{id}/run",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "8a. monitors, rules, services, stats",
+  "check": "HTTP probe against /health is up",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "8a. monitors, rules, services, stats",
+  "check": "TCP probe against a closed port is down with an error",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "8a. monitors, rules, services, stats",
+  "check": "GET /monitors",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "8a. monitors, rules, services, stats",
+  "check": "GET /monitors/{id}",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "8a. monitors, rules, services, stats",
+  "check": "GET /monitors/{id}/results",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "8a. monitors, rules, services, stats",
+  "check": "probe results persisted",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "8a. monitors, rules, services, stats",
+  "check": "PATCH /monitors/{id}",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "8a. monitors, rules, services, stats",
+  "check": "DELETE /monitors/{id}",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "8a. monitors, rules, services, stats",
+  "check": "create rule",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "8a. monitors, rules, services, stats",
+  "check": "rule with unknown kind -> 422",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "8a. monitors, rules, services, stats",
+  "check": "GET /rules",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "8a. monitors, rules, services, stats",
+  "check": "GET /rules/{id}",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "8a. monitors, rules, services, stats",
+  "check": "PATCH /rules/{id}",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "8a. monitors, rules, services, stats",
+  "check": "user rule fires on matching data",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "8a. monitors, rules, services, stats",
+  "check": "DELETE /rules/{id}",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "8a. monitors, rules, services, stats",
+  "check": "GET /services",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "8a. monitors, rules, services, stats",
+  "check": "GET /services/{name}",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "8a. monitors, rules, services, stats",
+  "check": "service shows owner, criticality and dependency",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "8a. monitors, rules, services, stats",
+  "check": "GET /services/{name}/dependencies",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "8a. monitors, rules, services, stats",
+  "check": "dependencies include reverse edges",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "8a. monitors, rules, services, stats",
+  "check": "dependency cycle rejected with the cycle named",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "8a. monitors, rules, services, stats",
+  "check": "self-dependency rejected",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "8a. monitors, rules, services, stats",
+  "check": "unknown service -> 404",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "8a. monitors, rules, services, stats",
+  "check": "GET /overview",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "8a. monitors, rules, services, stats",
+  "check": "GET /stats/summary",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "8a. monitors, rules, services, stats",
+  "check": "stats summary counts events and incidents",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "8a. monitors, rules, services, stats",
+  "check": "GET /stats/events",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "8a. monitors, rules, services, stats",
+  "check": "/stats/events returns buckets",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "8a. monitors, rules, services, stats",
+  "check": "GET /stats/services",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "8a. monitors, rules, services, stats",
+  "check": "/stats/services returns buckets",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "8a. monitors, rules, services, stats",
+  "check": "GET /stats/anomalies",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "8a. monitors, rules, services, stats",
+  "check": "/stats/anomalies returns buckets",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "8a. monitors, rules, services, stats",
+  "check": "stats agree with raw events (same window, same service)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "8b. database persistence",
+  "check": "graceful restart: every table survives",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "8b. database persistence",
+  "check": "graceful restart: incident detail identical",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "8b. database persistence",
+  "check": "schema at migration head after restart",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "8b. database persistence",
+  "check": "kill -9 right after a 201: the committed event is still there",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "8c. dashboard against the live API",
+  "check": "dashboard page overview renders over HTTP without errors",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "8c. dashboard against the live API",
+  "check": "dashboard page services renders over HTTP without errors",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "8c. dashboard against the live API",
+  "check": "dashboard page incidents renders over HTTP without errors",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "8c. dashboard against the live API",
+  "check": "dashboard page anomalies renders over HTTP without errors",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "8c. dashboard against the live API",
+  "check": "dashboard page alerts renders over HTTP without errors",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "8c. dashboard against the live API",
+  "check": "dashboard page logs renders over HTTP without errors",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "8c. dashboard against the live API",
+  "check": "dashboard entry point (navigation) loads",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "9. endpoint coverage and server health",
+  "check": "all 63 OpenAPI operations exercised",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "9. endpoint coverage and server health",
+  "check": "server never answered 5xx",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "9. endpoint coverage and server health",
+  "check": "no tracebacks or ERROR lines in the server log",
+  "ok": true,
+  "detail": ""
+ }
+]
